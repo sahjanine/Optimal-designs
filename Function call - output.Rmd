@@ -1,6 +1,6 @@
 ---
-title: "Resultados algoritmo"
-author: "Samantha"
+title: "Run algorithms"
+author: "Samantha Navarro Janine"
 date: "2024-09-03"
 output:
   prettydoc::html_pretty:
@@ -16,9 +16,9 @@ knitr::opts_chunk$set(echo = TRUE)
 
 sourceDir <- function(path, trace = TRUE, method) {
     for (nm in list.files(path, pattern = "[.][RrSsQq]$")) {
-       if(metodo == "bayesian") 
+       if(method == "bayesian") 
        source(file.path(path, 'optimal designs - Bayesian.R'))
-       if(metodo == "locally") 
+       if(method == "locally") 
        source(file.path(path, 'optimal designs - Criterion D.R'))
     }
  }
@@ -39,18 +39,6 @@ K <- 1
 m<-1
 beta<-c(2,1)
 alfa<-c(1)
-
-# m=1, k=2 #
-K <- 2
-m<-1
-beta<-c(20,3,-1,0.5)
-alfa<-c(-0.5,2)
-
-# m=2, k=1 # 
-K <- 1
-m<-2
-beta<-c(-2,0.5,3)
-alfa<-c(0.5) 
 
 # m=2, k=2 # 
 K <- 2
@@ -135,18 +123,18 @@ generate_tikz_circles<-function(circle_positions, circle_sizes, output_file) {
 ## Function do draw tickz figure - 2 Factors
 generate_tikz_circles2 <- function(circle_positions, circle_sizes, output_file) {
   tikz(output_file, standAlone = TRUE)
-  escala = 1
+  scale = 1
   end_x = max(circle_positions[, 1])
   end_y = max(circle_positions[, 2])
   
-  cat("\\begin{tikzpicture}\n")#, file = arquivo, append = TRUE)
-  cat("\\draw[black, thin] (0,0) rectangle (", escala*end_x, ",", escala*end_y, ");\n", sep = "")
+  cat("\\begin{tikzpicture}\n")
+  cat("\\draw[black, thin] (0,0) rectangle (", scale*end_x, ",", scale*end_y, ");\n", sep = "")
 
   for (i in 1:nrow(circle_positions)) {
     x <- circle_positions[i, 1]
     y <- circle_positions[i, 2]
     size <- circle_sizes[i]
-    cat("\\filldraw [blue] (", escala*x, ",", escala*y, ") circle (", size, "pt);\n", sep = "")
+    cat("\\filldraw [blue] (", scale*x, ",", scale*y, ") circle (", size, "pt);\n", sep = "")
   }
   
   cat("\\end{tikzpicture}\n")
@@ -156,7 +144,7 @@ generate_tikz_circles2 <- function(circle_positions, circle_sizes, output_file) 
 
 ```
 
-```{r desenho, echo=FALSE}
+```{r draw, echo=FALSE}
 draw_design<-function(output_file,factors){
   if(is.data.frame(factors)==TRUE){ ##2 factors
     unique_combination <- unique(factors)
